@@ -1,0 +1,71 @@
+name: Release
+
+# Builds LsaFix-<version>.zip (Windows line endings) and publishes a GitHub release.
+# Runs when this file or the version below changes on main, or by hand from the Actions tab.
+# To release a new version: change VERSION, add .github/release-notes/<VERSION>.md, push.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/release.yml
+  workflow_dispatch:
+
+env:
+  VERSION: v1.0.0
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Skip if this version is already released
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$VERSION" >/dev/null 2>&1; then
+            echo "Release $VERSION already exists; nothing to do."
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build the ZIP
+        if: steps.check.outputs.exists == 'false'
+        run: |
+          mkdir -p dist/LsaFix
+          for f in LsaFix.cmd LsaFix.ps1; do
+            sed 's/\r$//; s/$/\r/' "$f" > "dist/LsaFix/$f"
+          done
+          printf '%s\r\n' \
+            "LsaFix $VERSION" \
+            "" \
+            "1. Take a backup or VM snapshot of Windows 7." \
+            "2. Copy this LsaFix folder to C:\\ so the files are in C:\\LsaFix." \
+            "3. Right-click LsaFix.cmd and choose Run as administrator." \
+            "4. OK = nothing to fix. NEEDS FIX = press Y, it should end with FIXED. ERROR = nothing was changed." \
+            "5. Run Windows 8 setup from inside Windows 7 and choose \"Keep Windows settings, personal files and apps\"." \
+            "" \
+            "Full explanation: https://github.com/${{ github.repository }}" \
+            > dist/LsaFix/READ-ME-FIRST.txt
+          cd dist
+          zip -r "LsaFix-$VERSION.zip" LsaFix
+          sha256sum "LsaFix-$VERSION.zip" | tee "LsaFix-$VERSION.zip.sha256"
+
+      - name: Publish the release
+        if: steps.check.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp ".github/release-notes/$VERSION.md" notes.md
+          printf '\nSHA-256 of `LsaFix-%s.zip`: `%s`\n' "$VERSION" "$(cut -d' ' -f1 "dist/LsaFix-$VERSION.zip.sha256")" >> notes.md
+          gh release create "$VERSION" \
+            "dist/LsaFix-$VERSION.zip" \
+            --title "LsaFix $VERSION" \
+            --notes-file notes.md \
+            --target "$GITHUB_SHA"
