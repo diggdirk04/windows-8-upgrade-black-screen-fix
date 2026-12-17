@@ -332,7 +332,12 @@ Not on that Windows 8 system: it already has a newly made database without the f
 | `images/dacl-layout.svg` | The byte-layout picture above. |
 | `.github/workflows/release.yml` | Builds the release ZIP and publishes a GitHub release when the version in it changes. |
 | `.github/release-notes/` | The notes for each release. |
+| `LICENSE` | The Unlicense: public domain, use it for anything. |
 | `.gitattributes` | Makes downloads use Windows line endings. |
 | `README.md` | This page. |
 
 Did this help, or did you find a machine where it doesn't match? Please open an issue with your Windows history (which versions it was upgraded through) and the script's output. That's how we'll learn how common this is.
+
+## License
+
+Public domain, under [the Unlicense](LICENSE). Copy, change, share or sell it for any purpose, no credit required. It comes with no warranty, so take a backup or snapshot before running it.
