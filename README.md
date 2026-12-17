@@ -150,7 +150,9 @@ Once Windows 8 has converted the database, the problem is gone for good. Upgrade
 
 ### Getting the files
 
-1. On this repository's page, click **Code → Download ZIP**. The ZIP gives the files Windows line endings, which batch files need. Don't copy the scripts out of the "raw" view.
+1. Download **`LsaFix-v1.0.0.zip`** from the [latest release](https://github.com/diggdirk04/windows-8-upgrade-black-screen-fix/releases/latest). It unzips to a `LsaFix` folder with both scripts and a short READ-ME-FIRST.txt, with the Windows line endings batch files need.
+
+   **Code → Download ZIP** on the main page also works. Don't copy the scripts out of the "raw" view, which gives the wrong line endings.
 2. Get the two files into Windows 7. A USB stick, a network share or a VirtualBox shared folder all work. So does an ISO containing them, attached to the VM's CD drive.
 
 ### Running it
@@ -328,6 +330,8 @@ Not on that Windows 8 system: it already has a newly made database without the f
 | `LsaFix.ps1` | The check and fix, run as SYSTEM by the launcher. PowerShell 2.0 compatible. |
 | `CHAIN.md` | The full MS-DOS 6.22 → Windows 10 upgrade chain, stage by stage. |
 | `images/dacl-layout.svg` | The byte-layout picture above. |
+| `.github/workflows/release.yml` | Builds the release ZIP and publishes a GitHub release when the version in it changes. |
+| `.github/release-notes/` | The notes for each release. |
 | `.gitattributes` | Makes downloads use Windows line endings. |
 | `README.md` | This page. |
 
