@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="250" viewBox="0 0 960 250" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="960" height="250" fill="#ffffff"/>
+<text x="30" y="34" font-size="18" font-weight="600" fill="#111">Policy DACL on the affected Windows 7 (bytes, to scale)</text>
+<rect x="30.0" y="70" width="43.9" height="70" fill="#e0e0e0" stroke="#333" stroke-width="1"/>
+<text x="52.0" y="109.0" font-size="11" text-anchor="middle" fill="#111">Header</text>
+<text x="52.0" y="62" font-size="11" text-anchor="middle" fill="#555">8</text>
+<rect x="73.9" y="70" width="109.8" height="70" fill="#cce3fd" stroke="#333" stroke-width="1"/>
+<text x="128.8" y="102.0" font-size="12" text-anchor="middle" fill="#111">Deny</text>
+<text x="128.8" y="116.0" font-size="12" text-anchor="middle" fill="#111">Anonymous</text>
+<text x="128.8" y="62" font-size="11" text-anchor="middle" fill="#555">20</text>
+<rect x="183.7" y="70" width="109.8" height="70" fill="#cce3fd" stroke="#333" stroke-width="1"/>
+<text x="238.5" y="109.0" font-size="12" text-anchor="middle" fill="#111">S-1-5-17</text>
+<text x="238.5" y="62" font-size="11" text-anchor="middle" fill="#555">20</text>
+<rect x="293.4" y="70" width="131.7" height="70" fill="#cce3fd" stroke="#333" stroke-width="1"/>
+<text x="359.3" y="109.0" font-size="12" text-anchor="middle" fill="#111">Admins</text>
+<text x="359.3" y="62" font-size="11" text-anchor="middle" fill="#555">24</text>
+<rect x="425.1" y="70" width="109.8" height="70" fill="#cce3fd" stroke="#333" stroke-width="1"/>
+<text x="480.0" y="109.0" font-size="12" text-anchor="middle" fill="#111">Everyone</text>
+<text x="480.0" y="62" font-size="11" text-anchor="middle" fill="#555">20</text>
+<rect x="534.9" y="70" width="109.8" height="70" fill="#cce3fd" stroke="#333" stroke-width="1"/>
+<text x="589.8" y="109.0" font-size="12" text-anchor="middle" fill="#111">Anonymous</text>
+<text x="589.8" y="62" font-size="11" text-anchor="middle" fill="#555">20</text>
+<rect x="644.6" y="70" width="109.8" height="70" fill="#cce3fd" stroke="#333" stroke-width="1"/>
+<text x="699.5" y="102.0" font-size="12" text-anchor="middle" fill="#111">Local</text>
+<text x="699.5" y="116.0" font-size="12" text-anchor="middle" fill="#111">Service</text>
+<text x="699.5" y="62" font-size="11" text-anchor="middle" fill="#555">20</text>
+<rect x="754.4" y="70" width="109.8" height="70" fill="#cce3fd" stroke="#333" stroke-width="1"/>
+<text x="809.3" y="102.0" font-size="12" text-anchor="middle" fill="#111">Network</text>
+<text x="809.3" y="116.0" font-size="12" text-anchor="middle" fill="#111">Service</text>
+<text x="809.3" y="62" font-size="11" text-anchor="middle" fill="#555">20</text>
+<rect x="864.1" y="70" width="65.9" height="70" fill="#f9bebe" stroke="#333" stroke-width="1"/>
+<text x="897.1" y="102.0" font-size="11" text-anchor="middle" fill="#111">12 zero</text>
+<text x="897.1" y="116.0" font-size="11" text-anchor="middle" fill="#111">bytes</text>
+<text x="897.1" y="62" font-size="11" text-anchor="middle" fill="#555">12</text>
+<path d="M30.0,150 V158 H864.1 V150" fill="none" stroke="#1f5f9e" stroke-width="2"/>
+<text x="447.1" y="178" font-size="14" text-anchor="middle" fill="#1f5f9e" font-weight="600">8 + 144 = 152 bytes actually used by the 7 entries</text>
+<path d="M30.0,194 V202 H930.0 V194" fill="none" stroke="#b03a3a" stroke-width="2"/>
+<text x="480.0" y="222" font-size="14" text-anchor="middle" fill="#b03a3a" font-weight="600">AclSize = 164 bytes declared (hex a4)  ·  fix: set it to 152 (hex 98)</text>
+</svg>

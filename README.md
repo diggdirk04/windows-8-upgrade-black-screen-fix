@@ -2,6 +2,8 @@
 
 Your Windows 7 → Windows 8 in-place upgrade reaches 100%, restarts, and then sits on a black screen forever. The same upgrade works when you choose "Keep personal files only". If that matches, this page is probably about your problem. It explains the cause and shows how to check for it in a minute. It also gives a script and a manual method to fix it before you run Windows 8 setup again.
 
+**New here because you're doing an MS-DOS-to-Windows-10 upgrade chain?** The whole tested route, stage by stage, is in [CHAIN.md](CHAIN.md).
+
 **Contents**
 
 - [The symptom in detail](#the-symptom-in-detail)
@@ -14,6 +16,7 @@ Your Windows 7 → Windows 8 in-place upgrade reaches 100%, restarts, and then s
 - [Things that do not help](#things-that-do-not-help)
 - [How the cause was found](#how-the-cause-was-found)
 - [Questions](#questions)
+- [The full upgrade chain](CHAIN.md)
 - [Files in this repository](#files-in-this-repository)
 
 ---
@@ -103,6 +106,8 @@ After the header come the entries (ACEs), and each one starts with its own size.
 
 The 8-byte header plus 144 bytes of entries is **152 bytes**, but the list declares **164**. The 12 bytes after the last entry are all zeros.
 
+![Policy DACL byte layout: header, seven entries totalling 152 bytes, then 12 zero bytes inside a declared size of 164](images/dacl-layout.svg)
+
 ### Why Windows 7 doesn't care and Windows 8 does
 
 Windows normally walks a DACL by **entry count**: it reads 7 entries and stops. The 12 spare bytes are never touched, so Windows 2000 through 7 work perfectly with this list.
@@ -110,6 +115,23 @@ Windows normally walks a DACL by **entry count**: it reads 7 entries and stops. 
 Windows 8's conversion step for this revision is different. It rebuilds the Policy DACL by copying the old entries into a new list with `ntdll!RtlAddAce`. As the amount of entry data to copy, it passes the old list's **declared size** (`AclSize - 8`), not the 144 bytes the 7 entries really use.
 
 `RtlAddAce` walks entries until it has covered all that data. After the 7th entry it reaches the 12 zero bytes and reads them as an entry whose size is **0**. Moving forward by 0 bytes leaves it on the same spot, so it reads the same "entry" again, forever. `lsass.exe` spins in that loop, and Windows never gets past the black screen.
+
+```mermaid
+flowchart LR
+    A["First boot of Windows 8<br/>lsass.exe converts<br/>the policy database"] --> B["Copy the old DACL's<br/>entries: AclSize − 8<br/>= 156 bytes"]
+    B --> C{"156 bytes<br/>covered?"}
+    C -- "yes" --> OK["Conversion done<br/>setup continues"]
+    C -- "no" --> D["Read the next<br/>entry's size"]
+    D -- "entries 1–7" --> E["Size 20 or 24<br/>step forward"]
+    E --> C
+    D -- "after 144 bytes" --> F["Zero bytes: size 0<br/>step forward 0"]
+    F -- "never reaches 156" --> C
+
+    classDef bad fill:#f9bebe,stroke:#b03a3a,color:#111,stroke-width:2px
+    classDef good fill:#caecc8,stroke:#3f8a3a,color:#111
+    class F bad
+    class OK good
+```
 
 ### The fix
 
@@ -304,6 +326,8 @@ Not on that Windows 8 system: it already has a newly made database without the f
 | --- | --- |
 | `LsaFix.cmd` | The launcher. Run as administrator from `C:\LsaFix`. |
 | `LsaFix.ps1` | The check and fix, run as SYSTEM by the launcher. PowerShell 2.0 compatible. |
+| `CHAIN.md` | The full MS-DOS 6.22 → Windows 10 upgrade chain, stage by stage. |
+| `images/dacl-layout.svg` | The byte-layout picture above. |
 | `.gitattributes` | Makes downloads use Windows line endings. |
 | `README.md` | This page. |
 
